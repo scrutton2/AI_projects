@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOID INVASION</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <div class="brand"><span>VOID</span> INVASION</div>
+      <div class="stats">
+        <div><small>SCORE</small><strong id="score">000000</strong></div>
+        <div><small>WAVE</small><strong id="wave">01</strong></div>
+        <div><small>LIVES</small><strong id="lives">3</strong></div>
+      </div>
+    </header>
+
+    <section class="screen" aria-label="Space Invaders game">
+      <canvas id="game" width="960" height="640"></canvas>
+      <div id="overlay" class="overlay">
+        <p id="eyebrow">SYSTEM READY</p>
+        <h1 id="title">VOID INVASION</h1>
+        <button id="startButton" type="button">START GAME</button>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <div><kbd>A</kbd><kbd>D</kbd><span>MOVE</span></div>
+      <div><kbd class="wide">SPACE</kbd><span>FIRE</span></div>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
