@@ -222,17 +222,16 @@ function update(dt) {
 }
 
 function drawInvader(invader) {
-  const x = invader.x;
-  const y = invader.y;
   ctx.fillStyle = invader.row === 0 ? '#ff9a78' : invader.row < 3 ? '#9ce7b1' : '#dce5de';
-  ctx.fillRect(x + 8, y, 22, 4);
-  ctx.fillRect(x + 4, y + 4, 30, 4);
-  ctx.fillRect(x, y + 8, 38, 12);
-  ctx.fillRect(x + 4, y + 20, 8, 4);
-  ctx.fillRect(x + 26, y + 20, 8, 4);
-  ctx.fillStyle = '#09110f';
-  ctx.fillRect(x + 9, y + 10, 5, 5);
-  ctx.fillRect(x + 24, y + 10, 5, 5);
+  const centerX = invader.x + invader.width / 2;
+  const centerY = invader.y + invader.height / 2;
+  const radius = invader.height / 2;
+
+  ctx.beginPath();
+  ctx.moveTo(centerX, centerY);
+  ctx.arc(centerX, centerY, radius, Math.PI / 4, Math.PI * 2 - Math.PI / 4);
+  ctx.closePath();
+  ctx.fill();
 }
 
 function drawPlayer() {
